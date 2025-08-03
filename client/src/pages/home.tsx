@@ -169,13 +169,13 @@ export default function Home() {
 
             {/* Canvas Area */}
             <div className="flex-1 bg-slate-100 p-8 overflow-auto">
-              <DesignCanvas design={currentDesign} />
+              <DesignCanvas design={currentDesign || null} />
             </div>
 
             {/* Properties Panel */}
             <PropertiesPanel 
               selectedElement={selectedElement}
-              design={currentDesign}
+              design={currentDesign || null}
             />
           </div>
         </main>
@@ -184,7 +184,7 @@ export default function Home() {
       <ExportModal 
         open={showExportModal}
         onOpenChange={setShowExportModal}
-        design={currentDesign}
+        design={currentDesign || null}
       />
     </div>
   );

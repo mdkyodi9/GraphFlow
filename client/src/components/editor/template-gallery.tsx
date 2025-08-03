@@ -77,7 +77,7 @@ export default function TemplateGallery() {
             >
               <div className="aspect-square bg-gradient-to-br from-blue-500 to-purple-600 p-4 flex flex-col justify-between text-white relative overflow-hidden">
                 {/* Render template preview based on elements */}
-                {template.elements.map((element: any, index: number) => {
+                {(template.elements as any[])?.map((element: any, index: number) => {
                   if (element.type === "background") {
                     return (
                       <div
@@ -115,7 +115,7 @@ export default function TemplateGallery() {
               <div className="p-2">
                 <div className="text-xs font-medium text-slate-900">{template.name}</div>
                 <div className="text-xs text-slate-500">
-                  {template.dimensions.width}x{template.dimensions.height}
+                  {(template.dimensions as any)?.width}x{(template.dimensions as any)?.height}
                 </div>
               </div>
             </Card>

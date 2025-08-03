@@ -153,7 +153,8 @@ export class MemStorage implements IStorage {
   async createUser(insertUser: InsertUser): Promise<User> {
     const id = randomUUID();
     const user: User = { 
-      ...insertUser, 
+      ...insertUser,
+      profileImage: insertUser.profileImage || null,
       id, 
       createdAt: new Date() 
     };
@@ -168,7 +169,8 @@ export class MemStorage implements IStorage {
   async createTeam(insertTeam: InsertTeam): Promise<Team> {
     const id = randomUUID();
     const team: Team = { 
-      ...insertTeam, 
+      ...insertTeam,
+      description: insertTeam.description || null,
       id, 
       createdAt: new Date() 
     };
@@ -228,7 +230,11 @@ export class MemStorage implements IStorage {
   async createTemplate(insertTemplate: InsertTemplate): Promise<Template> {
     const id = randomUUID();
     const template: Template = { 
-      ...insertTemplate, 
+      ...insertTemplate,
+      description: insertTemplate.description || null,
+      thumbnail: insertTemplate.thumbnail || null,
+      isPublic: insertTemplate.isPublic ?? true,
+      createdBy: insertTemplate.createdBy || null,
       id, 
       createdAt: new Date() 
     };
@@ -253,7 +259,10 @@ export class MemStorage implements IStorage {
   async createDesign(insertDesign: InsertDesign): Promise<Design> {
     const id = randomUUID();
     const design: Design = { 
-      ...insertDesign, 
+      ...insertDesign,
+      teamId: insertDesign.teamId || null,
+      templateId: insertDesign.templateId || null,
+      settings: insertDesign.settings || null,
       id, 
       lastModifiedBy: insertDesign.createdBy,
       createdAt: new Date(),
@@ -289,7 +298,8 @@ export class MemStorage implements IStorage {
   async createComment(insertComment: InsertComment): Promise<Comment> {
     const id = randomUUID();
     const comment: Comment = { 
-      ...insertComment, 
+      ...insertComment,
+      position: insertComment.position || null,
       id, 
       createdAt: new Date() 
     };

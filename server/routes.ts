@@ -22,17 +22,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
         if (message.type === 'join-design') {
           designId = message.designId;
           
-          if (!activeConnections.has(designId)) {
+          if (designId && !activeConnections.has(designId)) {
             activeConnections.set(designId, new Set());
           }
-          activeConnections.get(designId)!.add(ws);
-          
-          // Broadcast user joined
-          broadcast(designId, {
-            type: 'user-joined',
-            userId: message.userId,
-            timestamp: Date.now()
-          }, ws);
+          if (designId) {
+            activeConnections.get(designId)!.add(ws);
+            
+            // Broadcast user joined
+            broadcast(designId, {
+              type: 'user-joined',
+              userId: message.userId,
+              timestamp: Date.now()
+            }, ws);
+          }
         }
         
         if (message.type === 'design-update' && designId) {

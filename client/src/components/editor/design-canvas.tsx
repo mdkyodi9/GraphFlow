@@ -161,8 +161,8 @@ export default function DesignCanvas({ design }: DesignCanvasProps) {
       <div
         className="bg-white shadow-lg rounded-lg overflow-hidden relative"
         style={{
-          width: `${design.dimensions.width / 2.7}px`,
-          height: `${design.dimensions.height / 2.7}px`,
+          width: `${(design.dimensions as any)?.width / 2.7 || 400}px`,
+          height: `${(design.dimensions as any)?.height / 2.7 || 400}px`,
         }}
       >
         <div

@@ -1,0 +1,89 @@
+import { Card } from "@/components/ui/card";
+import { Type, Image, Square, Star } from "lucide-react";
+
+const elements = [
+  { type: "Text", icon: Type, description: "Add text element" },
+  { type: "Image", icon: Image, description: "Add image element" },
+  { type: "Shape", icon: Square, description: "Add shape element" },
+  { type: "Icon", icon: Star, description: "Add icon element" },
+];
+
+const backgrounds = [
+  "linear-gradient(135deg, #3B82F6, #8B5CF6)",
+  "linear-gradient(90deg, #EC4899, #F97316)",
+  "linear-gradient(135deg, #10B981, #14B8A6)",
+  "linear-gradient(90deg, #6366F1, #8B5CF6)",
+];
+
+const quickTemplates = [
+  { name: "Event Announcement", format: "Square format" },
+  { name: "Instagram Story", format: "Vertical format" },
+];
+
+export default function DesignTools() {
+  const handleDragStart = (e: React.DragEvent, elementType: string) => {
+    e.dataTransfer.setData("text/plain", elementType);
+  };
+
+  return (
+    <div className="w-64 bg-white border-r border-slate-200 p-4 overflow-y-auto">
+      <div className="space-y-6">
+        {/* Elements Section */}
+        <div>
+          <h3 className="text-sm font-semibold text-slate-900 mb-3">Elements</h3>
+          <div className="grid grid-cols-2 gap-2">
+            {elements.map((element) => {
+              const Icon = element.icon;
+              return (
+                <Card
+                  key={element.type}
+                  className="p-3 cursor-pointer hover:border-primary transition-colors hover:shadow-md"
+                  draggable
+                  onDragStart={(e) => handleDragStart(e, element.type)}
+                >
+                  <Icon className="h-5 w-5 text-slate-600 mb-1 mx-auto" />
+                  <span className="text-xs text-slate-600 block text-center">
+                    {element.type}
+                  </span>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Background Section */}
+        <div>
+          <h3 className="text-sm font-semibold text-slate-900 mb-3">Background</h3>
+          <div className="grid grid-cols-4 gap-2">
+            {backgrounds.map((bg, index) => (
+              <button
+                key={index}
+                className="w-12 h-12 rounded-lg cursor-pointer hover:ring-2 hover:ring-primary transition-all"
+                style={{ background: bg }}
+                title="Apply background"
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Templates Section */}
+        <div>
+          <h3 className="text-sm font-semibold text-slate-900 mb-3">Quick Templates</h3>
+          <div className="space-y-2">
+            {quickTemplates.map((template) => (
+              <Card
+                key={template.name}
+                className="p-2 cursor-pointer hover:border-primary transition-colors"
+              >
+                <div className="text-xs font-medium text-slate-900">
+                  {template.name}
+                </div>
+                <div className="text-xs text-slate-500">{template.format}</div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

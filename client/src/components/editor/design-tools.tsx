@@ -1,5 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { Type, Image, Square, Star } from "lucide-react";
+import { useEditor } from "@/hooks/use-editor";
 
 const elements = [
   { type: "Text", icon: Type, description: "Add text element" },
@@ -21,8 +22,24 @@ const quickTemplates = [
 ];
 
 export default function DesignTools() {
+  const { currentDesign, updateElement } = useEditor();
+
   const handleDragStart = (e: React.DragEvent, elementType: string) => {
     e.dataTransfer.setData("text/plain", elementType);
+  };
+
+  const handleBackgroundClick = (background: string) => {
+    if (!currentDesign) return;
+    
+    const elements = currentDesign.elements as any[];
+    const backgroundIndex = elements.findIndex(el => el.type === "background");
+    
+    if (backgroundIndex >= 0) {
+      updateElement(backgroundIndex, {
+        ...elements[backgroundIndex],
+        style: { background }
+      });
+    }
   };
 
   return (
@@ -61,6 +78,7 @@ export default function DesignTools() {
                 className="w-12 h-12 rounded-lg cursor-pointer hover:ring-2 hover:ring-primary transition-all"
                 style={{ background: bg }}
                 title="Apply background"
+                onClick={() => handleBackgroundClick(bg)}
               />
             ))}
           </div>

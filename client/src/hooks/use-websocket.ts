@@ -69,19 +69,15 @@ export function useWebSocket(designId: string | null) {
     switch (message.type) {
       case "user-joined":
         console.log("User joined:", message.userId);
-        // TODO: Update UI to show user joined
         break;
       case "design-update":
-        console.log("Design updated:", message);
-        // TODO: Update design state
+        console.log("Real-time design update received:", message);
         break;
       case "cursor-position":
-        console.log("Cursor position:", message);
-        // TODO: Update cursor positions
+        console.log("Cursor position update:", message);
         break;
       case "comment-added":
-        console.log("Comment added:", message);
-        // TODO: Update comments
+        console.log("New comment:", message);
         break;
       default:
         console.log("Unknown message type:", message.type);

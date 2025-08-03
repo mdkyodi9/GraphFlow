@@ -13,7 +13,7 @@ export default function DesignCanvas({ design }: DesignCanvasProps) {
   const canvasRef = useRef<HTMLDivElement>(null);
   const [draggedElement, setDraggedElement] = useState<any>(null);
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
-  const { selectElement, updateElement } = useEditor();
+  const { selectElement, updateElement, selectedElement } = useEditor();
   
   // WebSocket for real-time collaboration
   const { sendMessage } = useWebSocket(design?.id || null);
@@ -29,6 +29,13 @@ export default function DesignCanvas({ design }: DesignCanvasProps) {
 
   const handleElementClick = (element: any, index: number) => {
     selectElement({ ...element, index });
+  };
+
+  const handleCanvasClick = (e: React.MouseEvent) => {
+    // Only clear selection if clicking on empty canvas
+    if (e.target === e.currentTarget) {
+      selectElement(null);
+    }
   };
 
   const handleElementDragStart = (e: React.MouseEvent, element: any, index: number) => {
@@ -84,6 +91,10 @@ export default function DesignCanvas({ design }: DesignCanvasProps) {
     const elementType = e.dataTransfer.getData("text/plain");
     const rect = canvasRef.current.getBoundingClientRect();
     
+    // Convert screen coordinates to canvas coordinates (accounting for scale)
+    const canvasX = (e.clientX - rect.left) * 2.7;
+    const canvasY = (e.clientY - rect.top) * 2.7;
+    
     let newElement: any;
     
     switch (elementType) {
@@ -91,12 +102,9 @@ export default function DesignCanvas({ design }: DesignCanvasProps) {
         newElement = {
           type: "text",
           content: "New Text",
-          position: { 
-            x: e.clientX - rect.left, 
-            y: e.clientY - rect.top 
-          },
+          position: { x: canvasX, y: canvasY },
           style: {
-            fontSize: 24,
+            fontSize: 48,
             color: "#000000",
             fontWeight: "normal",
           },
@@ -106,22 +114,16 @@ export default function DesignCanvas({ design }: DesignCanvasProps) {
         newElement = {
           type: "image",
           src: "",
-          position: { 
-            x: e.clientX - rect.left, 
-            y: e.clientY - rect.top 
-          },
-          dimensions: { width: 100, height: 100 },
+          position: { x: canvasX, y: canvasY },
+          dimensions: { width: 200, height: 200 },
         };
         break;
       case "Shape":
         newElement = {
           type: "shape",
           shape: "rectangle",
-          position: { 
-            x: e.clientX - rect.left, 
-            y: e.clientY - rect.top 
-          },
-          dimensions: { width: 100, height: 100 },
+          position: { x: canvasX, y: canvasY },
+          dimensions: { width: 200, height: 200 },
           style: {
             fill: "#3B82F6",
             stroke: "none",
@@ -179,6 +181,7 @@ export default function DesignCanvas({ design }: DesignCanvasProps) {
           onMouseUp={handleMouseUp}
           onDrop={handleDropOnCanvas}
           onDragOver={(e) => e.preventDefault()}
+          onClick={handleCanvasClick}
         >
           {/* Render design elements */}
           {(design.elements as any[])?.map((element, index) => {
@@ -195,10 +198,11 @@ export default function DesignCanvas({ design }: DesignCanvasProps) {
             }
 
             if (element.type === "text") {
+              const isSelected = selectedElement?.index === index;
               return (
                 <div
                   key={index}
-                  className="absolute cursor-move select-none"
+                  className={`absolute cursor-move select-none ${isSelected ? 'ring-2 ring-blue-500 ring-opacity-50' : ''}`}
                   style={{
                     left: `${(element.position?.x || 0) / 2.7}px`,
                     top: `${(element.position?.y || 0) / 2.7}px`,
@@ -206,8 +210,13 @@ export default function DesignCanvas({ design }: DesignCanvasProps) {
                     color: element.style?.color || "#000000",
                     fontWeight: element.style?.fontWeight || "normal",
                     opacity: element.style?.opacity || 1,
+                    padding: isSelected ? '2px' : '0px',
+                    margin: isSelected ? '-2px' : '0px',
                   }}
-                  onClick={() => handleElementClick(element, index)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleElementClick(element, index);
+                  }}
                   onMouseDown={(e) => handleElementDragStart(e, element, index)}
                 >
                   {element.content}
@@ -216,10 +225,11 @@ export default function DesignCanvas({ design }: DesignCanvasProps) {
             }
 
             if (element.type === "image") {
+              const isSelected = selectedElement?.index === index;
               return (
                 <div
                   key={index}
-                  className="absolute cursor-move border border-dashed border-slate-300"
+                  className={`absolute cursor-move border border-dashed ${isSelected ? 'border-blue-500 ring-2 ring-blue-500 ring-opacity-30' : 'border-slate-300'}`}
                   style={{
                     left: `${(element.position?.x || 0) / 2.7}px`,
                     top: `${(element.position?.y || 0) / 2.7}px`,
@@ -227,7 +237,10 @@ export default function DesignCanvas({ design }: DesignCanvasProps) {
                     height: `${(element.dimensions?.height || 100) / 2.7}px`,
                     background: "#F1F5F9",
                   }}
-                  onClick={() => handleElementClick(element, index)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleElementClick(element, index);
+                  }}
                   onMouseDown={(e) => handleElementDragStart(e, element, index)}
                 >
                   <div className="flex items-center justify-center h-full text-xs text-slate-500">
@@ -238,10 +251,11 @@ export default function DesignCanvas({ design }: DesignCanvasProps) {
             }
 
             if (element.type === "shape") {
+              const isSelected = selectedElement?.index === index;
               return (
                 <div
                   key={index}
-                  className="absolute cursor-move"
+                  className={`absolute cursor-move ${isSelected ? 'ring-2 ring-blue-500 ring-opacity-50' : ''}`}
                   style={{
                     left: `${(element.position?.x || 0) / 2.7}px`,
                     top: `${(element.position?.y || 0) / 2.7}px`,
@@ -250,7 +264,10 @@ export default function DesignCanvas({ design }: DesignCanvasProps) {
                     background: element.style?.fill || "#3B82F6",
                     border: element.style?.stroke || "none",
                   }}
-                  onClick={() => handleElementClick(element, index)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleElementClick(element, index);
+                  }}
                   onMouseDown={(e) => handleElementDragStart(e, element, index)}
                 />
               );

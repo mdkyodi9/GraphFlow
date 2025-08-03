@@ -134,6 +134,134 @@ export class MemStorage implements IStorage {
         isPublic: true,
         createdBy: null,
         createdAt: new Date()
+      },
+      {
+        id: "social-instagram",
+        name: "Instagram Post",
+        category: "social",
+        description: "Clean Instagram post template",
+        dimensions: { width: 1080, height: 1080 },
+        elements: [
+          {
+            type: "background",
+            style: { background: "linear-gradient(45deg, #667eea, #764ba2)" }
+          },
+          {
+            type: "text",
+            content: "Follow Us",
+            position: { x: 40, y: 60 },
+            style: { fontSize: 14, color: "#FFFFFF", fontWeight: "400" }
+          },
+          {
+            type: "text",
+            content: "Stay Connected",
+            position: { x: 40, y: 200 },
+            style: { fontSize: 28, color: "#FFFFFF", fontWeight: "700" }
+          }
+        ],
+        thumbnail: "/api/templates/social-instagram/thumbnail",
+        isPublic: true,
+        createdBy: null,
+        createdAt: new Date()
+      },
+      {
+        id: "story-template",
+        name: "Story Template",
+        category: "story",
+        description: "Instagram story template",
+        dimensions: { width: 1080, height: 1920 },
+        elements: [
+          {
+            type: "background",
+            style: { background: "linear-gradient(180deg, #ff6b6b, #feca57)" }
+          },
+          {
+            type: "text",
+            content: "STORY",
+            position: { x: 40, y: 100 },
+            style: { fontSize: 16, color: "#FFFFFF", fontWeight: "700" }
+          },
+          {
+            type: "text",
+            content: "Behind the Scenes",
+            position: { x: 40, y: 300 },
+            style: { fontSize: 32, color: "#FFFFFF", fontWeight: "700" }
+          }
+        ],
+        thumbnail: "/api/templates/story-template/thumbnail",
+        isPublic: true,
+        createdBy: null,
+        createdAt: new Date()
+      },
+      {
+        id: "ticket-pass",
+        name: "Event Ticket",
+        category: "ticket",
+        description: "Professional event ticket design",
+        dimensions: { width: 1080, height: 540 },
+        elements: [
+          {
+            type: "background",
+            style: { background: "linear-gradient(90deg, #1a1a2e, #16213e)" }
+          },
+          {
+            type: "text",
+            content: "ADMIT ONE",
+            position: { x: 60, y: 40 },
+            style: { fontSize: 12, color: "#FFD700", fontWeight: "600" }
+          },
+          {
+            type: "text",
+            content: "EVENT TICKET",
+            position: { x: 60, y: 120 },
+            style: { fontSize: 24, color: "#FFFFFF", fontWeight: "700" }
+          },
+          {
+            type: "text",
+            content: "Date: TBD | Venue: TBD",
+            position: { x: 60, y: 160 },
+            style: { fontSize: 14, color: "#CCCCCC", fontWeight: "400" }
+          }
+        ],
+        thumbnail: "/api/templates/ticket-pass/thumbnail",
+        isPublic: true,
+        createdBy: null,
+        createdAt: new Date()
+      },
+      {
+        id: "facebook-cover",
+        name: "Facebook Cover",
+        category: "cover",
+        description: "Facebook page cover template",
+        dimensions: { width: 1920, height: 1080 },
+        elements: [
+          {
+            type: "background",
+            style: { background: "linear-gradient(135deg, #667eea, #764ba2)" }
+          },
+          {
+            type: "text",
+            content: "EVENT SERIES",
+            position: { x: 80, y: 100 },
+            style: { fontSize: 18, color: "#FFFFFF", fontWeight: "500" }
+          },
+          {
+            type: "text",
+            content: "Join Our Community",
+            position: { x: 80, y: 300 },
+            style: { fontSize: 48, color: "#FFFFFF", fontWeight: "700" }
+          },
+          {
+            type: "text",
+            content: "Connect with like-minded professionals",
+            position: { x: 80, y: 380 },
+            style: { fontSize: 20, color: "#FFFFFF", fontWeight: "400" }
+          }
+        ],
+        thumbnail: "/api/templates/facebook-cover/thumbnail",
+        isPublic: true,
+        createdBy: null,
+        createdAt: new Date()
       }
     ];
 

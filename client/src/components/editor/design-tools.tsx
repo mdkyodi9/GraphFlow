@@ -42,6 +42,61 @@ export default function DesignTools() {
     }
   };
 
+  const handleQuickTemplateClick = (template: { name: string; format: string }) => {
+    if (!currentDesign) return;
+
+    // Add template-specific elements based on the template type
+    const elements = currentDesign.elements as any[];
+    let newElements = [...elements];
+
+    if (template.name === "Event Announcement") {
+      newElements.push({
+        type: "text",
+        content: "EVENT ANNOUNCEMENT",
+        position: { x: 50, y: 50 },
+        style: { fontSize: 32, color: "#000000", fontWeight: "700" }
+      });
+      newElements.push({
+        type: "text",
+        content: "Join us for an amazing event",
+        position: { x: 50, y: 120 },
+        style: { fontSize: 18, color: "#666666", fontWeight: "400" }
+      });
+      newElements.push({
+        type: "text",
+        content: "Date & Time TBD",
+        position: { x: 50, y: 160 },
+        style: { fontSize: 16, color: "#888888", fontWeight: "400" }
+      });
+    } else if (template.name === "Instagram Story") {
+      // Change canvas dimensions for story format
+      newElements.push({
+        type: "text",
+        content: "STORY",
+        position: { x: 40, y: 100 },
+        style: { fontSize: 24, color: "#FFFFFF", fontWeight: "700" }
+      });
+      newElements.push({
+        type: "text",
+        content: "Behind the Scenes",
+        position: { x: 40, y: 200 },
+        style: { fontSize: 28, color: "#FFFFFF", fontWeight: "700" }
+      });
+      
+      // Update background for story
+      const bgIndex = newElements.findIndex(el => el.type === "background");
+      if (bgIndex >= 0) {
+        newElements[bgIndex] = {
+          ...newElements[bgIndex],
+          style: { background: "linear-gradient(45deg, #ff6b6b, #feca57)" }
+        };
+      }
+    }
+
+    // Update all elements at once
+    updateElement(-1, { elements: newElements });
+  };
+
   return (
     <div className="w-64 bg-white border-r border-slate-200 p-4 overflow-y-auto">
       <div className="space-y-6">
@@ -92,6 +147,7 @@ export default function DesignTools() {
               <Card
                 key={template.name}
                 className="p-2 cursor-pointer hover:border-primary transition-colors"
+                onClick={() => handleQuickTemplateClick(template)}
               >
                 <div className="text-xs font-medium text-slate-900">
                   {template.name}

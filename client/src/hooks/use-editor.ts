@@ -76,8 +76,15 @@ export function useEditor(designId?: string) {
   const updateElement = useCallback((index: number, updatedElement: any) => {
     if (!currentDesign) return;
 
-    const newElements = [...(currentDesign.elements as any[])];
-    newElements[index] = updatedElement;
+    let newElements;
+    
+    // Special case: if index is -1, replace all elements (for bulk updates)
+    if (index === -1 && updatedElement.elements) {
+      newElements = updatedElement.elements;
+    } else {
+      newElements = [...(currentDesign.elements as any[])];
+      newElements[index] = updatedElement;
+    }
 
     const updatedDesign = {
       ...currentDesign,

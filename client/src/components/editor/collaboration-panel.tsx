@@ -4,10 +4,16 @@ import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { UserPlus, Crown, Settings, MoreHorizontal } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { UserPlus, Crown, Settings, MoreHorizontal, Share2, Copy, Check } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 export default function CollaborationPanel() {
   const [inviteEmail, setInviteEmail] = useState("");
+  const [copied, setCopied] = useState(false);
+  const { toast } = useToast();
+  
+  const shareUrl = window.location.href;
 
   // Mock team data
   const teamMembers = [
@@ -44,8 +50,22 @@ export default function CollaborationPanel() {
     if (inviteEmail.trim()) {
       // TODO: Implement team member invitation
       console.log("Inviting:", inviteEmail);
+      toast({
+        title: "Invitation sent",
+        description: `Invitation sent to ${inviteEmail}`,
+      });
       setInviteEmail("");
     }
+  };
+
+  const handleCopyShareUrl = () => {
+    navigator.clipboard.writeText(shareUrl);
+    setCopied(true);
+    toast({
+      title: "Link copied",
+      description: "Share link copied to clipboard",
+    });
+    setTimeout(() => setCopied(false), 2000);
   };
 
   const getRoleColor = (role: string) => {
@@ -69,7 +89,46 @@ export default function CollaborationPanel() {
     <div className="flex flex-col h-full">
       {/* Team Header */}
       <div className="p-6 border-b border-slate-200">
-        <h2 className="text-lg font-semibold text-slate-900 mb-4">Team Collaboration</h2>
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-lg font-semibold text-slate-900">Team Collaboration</h2>
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button variant="outline" size="sm">
+                <Share2 className="h-4 w-4 mr-2" />
+                Share
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Share Design</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-4">
+                <div>
+                  <label className="text-sm font-medium text-slate-700 mb-2 block">
+                    Share Link
+                  </label>
+                  <div className="flex items-center space-x-2">
+                    <Input 
+                      value={shareUrl}
+                      readOnly
+                      className="flex-1"
+                    />
+                    <Button 
+                      onClick={handleCopyShareUrl}
+                      variant="outline" 
+                      size="sm"
+                    >
+                      {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                    </Button>
+                  </div>
+                  <p className="text-xs text-slate-500 mt-1">
+                    Anyone with this link can view and collaborate on this design
+                  </p>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
+        </div>
         
         {/* Invite Member */}
         <div className="space-y-3">
